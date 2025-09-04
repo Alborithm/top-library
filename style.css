@@ -69,7 +69,8 @@ button:hover {
   justify-content: space-between;
 }
 
-.form-input-container input[type="text"] {
+.form-input-container input[type="text"],
+.form-input-container input[type="number"] {
   width: 200px;
 }
 

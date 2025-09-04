@@ -21,15 +21,15 @@
       </p>
       <p class="form-input-container">
         <label for="pages">Pages:</label>
-        <input type="text" name="pages" id="book-pages">
+        <input type="number" name="pages" id="book-pages" min="0">
       </p>
       <p class="form-input-container">
         <label for="read">Have read:</label>
-        <input type="checkbox">
+        <input type="checkbox" id="book-read">
       </p>
       <div class="dialog-button-container">
         <button value="cancel" formmethod="dialog">Cancel</button>
-        <button value="confirmBtn" value="default">Confirm</button>
+        <button id="confirm-btn" value="default">Confirm</button>
       </div>
     </form>
   </dialog>
