@@ -26,11 +26,11 @@ confirmBtn.addEventListener('click', (event) => {
   dialog.close();
 });
 
-function Book(title, author, pages, read) {
+function Book(title, author, pages) {
   this.title = title,
   this.author = author,
   this.pages = pages,
-  this.read = read
+  this.read = false
   this.id = crypto.randomUUID();
 }
 
@@ -42,7 +42,14 @@ function addBookToLibrary(book) {
   const authorElement = document.createElement("h3");
   const pagesElement = document.createElement("p");
   const isReadElement = document.createElement("p");
+  const divButtonContainer = document.createElement("div");
   const deleteButton = document.createElement("button");
+  const toggleStatusButton = document.createElement("button");
+
+  divChild.className = "book-item";
+  divButtonContainer.className = "book-button-container";
+  toggleStatusButton.className = "toggle-button";
+  toggleStatusButton.textContent = "Done";
 
   deleteButton.className = "delete-button";
   deleteButton.textContent = "Delete";
@@ -52,16 +59,41 @@ function addBookToLibrary(book) {
   divChild.appendChild(authorElement);
   divChild.appendChild(pagesElement);
   divChild.appendChild(isReadElement);
-  divChild.appendChild(deleteButton);
+
+  divButtonContainer.appendChild(toggleStatusButton);
+  divButtonContainer.appendChild(deleteButton);
+
+  divChild.appendChild(divButtonContainer);
+
   divChild.dataset.bookId = book.id;
   titleElement.textContent = book.title;
   authorElement.textContent = book.author;
   pagesElement.textContent = book.pages + " pages";
-  isReadElement.textContent = book.read ? "already read" : "not read yet";
+  isReadElement.textContent = book.read ? "done" : "not read"; /* setting read to false as default so this should not be necessary  */
+  isReadElement.className = "read-status"; /* class to select the tag and further style it */
+
+  toggleStatusButton.addEventListener('click', () => {
+    toggleReadStatus(divChild.dataset.bookId);
+  })
 
   deleteButton.addEventListener('click', () => {
     deleteBookFromLibrary(divChild.dataset.bookId);
   });
+}
+
+function toggleReadStatus(bookId) {
+  const bookIndex = myLibrary.findIndex(book => bookId === bookId);
+  console.log(bookId);
+  const bookReadElement = document.querySelector(`[data-book-id='${bookId}'] .read-status`);
+  const bookToggleStatus = document.querySelector(`[data-book-id='${bookId}'] .toggle-button`);
+  console.log(bookReadElement);
+
+  let newStatus = !myLibrary[bookIndex].read;
+  myLibrary[bookIndex].read = newStatus;
+
+  // bookReadElement.childNodes()
+  bookReadElement.textContent = newStatus ? "done" : "not read";
+  bookToggleStatus.textContent = newStatus ? "Not done" : "Done";
 }
 
 function deleteBookFromLibrary(bookId) {

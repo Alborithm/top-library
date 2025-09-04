@@ -16,7 +16,7 @@ h1 {
   align-items: flex-start;
 }
 
-.books-container div {
+.book-item {
   padding: 30px;
   margin: 15px;
   width: 250px;
@@ -94,7 +94,19 @@ button:hover {
   margin-top: auto;
 }
 
+.book-button-container {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: row;
+  gap:5px;
+  justify-content: center;
+}
+
+.toggle-button {
+  width: 100px;
+}
+
 .delete-button {
-  margin-top: 40px;
+  width: 80px;
   background-color: #ff2222;
 }
