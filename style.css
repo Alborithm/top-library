@@ -22,6 +22,7 @@ h1 {
   width: 250px;
   height: 200px;
   border: 1px solid grey;
+  border-radius: 4px;
   text-align: center;
 }
 
@@ -93,6 +94,7 @@ button:hover {
   margin-top: auto;
 }
 
-
-input {
+.delete-button {
+  margin-top: 40px;
+  background-color: #ff2222;
 }
