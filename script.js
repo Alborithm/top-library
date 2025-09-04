@@ -1,5 +1,10 @@
 const myLibrary = [];
 
+const newBook = document.querySelector("#new-book-button");
+const dialog = document.querySelector("#new-book-dialog");
+
+newBook.addEventListener('click', () => dialog.showModal());
+
 function Book(title, author, pages, read) {
   this.title = title,
   this.author = author,
