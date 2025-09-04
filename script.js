@@ -14,7 +14,7 @@ confirmBtn.addEventListener('click', (event) => {
   event.preventDefault();
   let title = titleInput.value;
   let author = authorInput.value;
-  let pages = authorInput.value;
+  let pages = pagesInput.value;
   let read = readInput.checked;
   console.log(read);
   addBookToLibrary(new Book(title, author, pages, read));
