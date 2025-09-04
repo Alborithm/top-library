@@ -7,7 +7,7 @@ const confirmBtn = document.querySelector('#confirm-btn');
 const titleInput = document.querySelector('#book-title');
 const authorInput = document.querySelector('#book-author');
 const pagesInput = document.querySelector('#book-pages');
-const readInput = document.querySelector('#book-read');
+// const readInput = document.querySelector('#book-read');
 
 newBook.addEventListener('click', () => dialog.showModal());
 confirmBtn.addEventListener('click', (event) => {
@@ -15,14 +15,13 @@ confirmBtn.addEventListener('click', (event) => {
   let title = titleInput.value;
   let author = authorInput.value;
   let pages = pagesInput.value;
-  let read = readInput.checked;
-  console.log(read);
-  addBookToLibrary(new Book(title, author, pages, read));
+  // let read = readInput.checked;
+  addBookToLibrary(new Book(title, author, pages));
 
   titleInput.value = "";
   authorInput.value = "";
   pagesInput.value = 0;
-  readInput.checked = false;
+  // readInput.checked = false;
   dialog.close();
 });
 
@@ -30,7 +29,7 @@ function Book(title, author, pages) {
   this.title = title,
   this.author = author,
   this.pages = pages,
-  this.read = false
+  this.read = false,
   this.id = crypto.randomUUID();
 }
 
