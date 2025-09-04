@@ -82,10 +82,9 @@ function addBookToLibrary(book) {
 
 function toggleReadStatus(bookId) {
   const bookIndex = myLibrary.findIndex(book => bookId === bookId);
-  console.log(bookId);
   const bookReadElement = document.querySelector(`[data-book-id='${bookId}'] .read-status`);
   const bookToggleStatus = document.querySelector(`[data-book-id='${bookId}'] .toggle-button`);
-  console.log(bookReadElement);
+
 
   let newStatus = !myLibrary[bookIndex].read;
   myLibrary[bookIndex].read = newStatus;
@@ -99,9 +98,5 @@ function deleteBookFromLibrary(bookId) {
   const bookElement = document.querySelector(`[data-book-id='${bookId}']`);
   bookElement.remove();
 
-  // console.log(myLibrary.findIndex(book => bookId === book.id));
-
   myLibrary.splice(myLibrary.findIndex(book => book.id === bookId), 1);
-
-  console.log(myLibrary);
 }
